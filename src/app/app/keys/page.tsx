@@ -239,12 +239,12 @@ export default function KeysPage() {
                     <td>
                       <Link href={`/app/keys/${item.id}`}>{item.keyShort}</Link>
                     </td>
-                    <td>{item.customerEmail ?? "—"}</td>
-                    <td>{item.productName ?? "—"}</td>
+                    <td>{item.customerEmail ?? "None"}</td>
+                    <td>{item.productName ?? "None"}</td>
                     <td>
-                      {item.activationUsage}/{item.activationLimit ?? "∞"}
+                      {item.activationUsage}/{item.activationLimit ?? "Unlimited"}
                     </td>
-                    <td>{item.expiresAt ?? "—"}</td>
+                    <td>{item.expiresAt ?? "None"}</td>
                     <td>{item.status}</td>
                   </tr>
                 ))}
@@ -257,10 +257,10 @@ export default function KeysPage() {
                 <p>
                   <Link href={`/app/keys/${item.id}`}>{item.keyShort}</Link>
                 </p>
-                <p>{item.customerEmail ?? "No email"}</p>
+                <p>{item.customerEmail ?? "None"}</p>
                 <p>
-                  {item.productName ?? "No product"} · {item.status} · {item.activationUsage}/
-                  {item.activationLimit ?? "∞"}
+                  {item.productName ?? "None"}, {item.status}, {item.activationUsage}/
+                  {item.activationLimit ?? "unlimited"}
                 </p>
               </article>
             ))}
@@ -269,7 +269,7 @@ export default function KeysPage() {
       )}
       <div className="actions" style={{ marginTop: "1rem" }}>
         <button type="button" className="secondary" disabled={page <= 1} onClick={() => load(page - 1)}>
-          Previous
+          Previous page
         </button>
         <span>
           Page {page} of {pages}
@@ -280,7 +280,7 @@ export default function KeysPage() {
           disabled={page >= pages}
           onClick={() => load(page + 1)}
         >
-          Next
+          Next page
         </button>
       </div>
     </main>

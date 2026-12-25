@@ -125,13 +125,13 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
         <CopyButton value={detail.key} label="Copy key" />
         <p>Status: {detail.status}</p>
         <p>
-          Customer: {detail.customerName ?? "—"} · {detail.customerEmail ?? "—"}
+          Customer: {detail.customerName ?? "None"}, {detail.customerEmail ?? "None"}
         </p>
-        <p>Product: {detail.productName ?? "—"}</p>
+        <p>Product: {detail.productName ?? "None"}</p>
         <p>
           Usage: {detail.activationUsage}/{detail.activationLimit ?? "unlimited"}
         </p>
-        <p>Created: {detail.createdAt ?? "—"}</p>
+        <p>Created: {detail.createdAt ?? "None"}</p>
       </section>
 
       <form className="card" onSubmit={onSave} style={{ marginTop: "1rem" }}>
@@ -196,14 +196,14 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
                 <tr key={instance.identifier}>
                   <td>{instance.name}</td>
                   <td className="mono">{instance.identifier}</td>
-                  <td>{instance.createdAt ?? "—"}</td>
+                  <td>{instance.createdAt ?? "None"}</td>
                   <td>
                     <button
                       type="button"
                       className="secondary"
                       onClick={() => setDialog({ kind: "instance", instanceId: instance.identifier })}
                     >
-                      Deactivate
+                      Deactivate instance
                     </button>
                   </td>
                 </tr>
@@ -231,7 +231,13 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
               : "Deactivate this instance?"
         }
         body="This cannot be undone."
-        confirmLabel={dialog?.kind === "delete" ? "Delete key" : "Confirm"}
+        confirmLabel={
+          dialog?.kind === "delete"
+            ? "Delete key"
+            : dialog?.kind === "reset"
+              ? "Reset activations"
+              : "Deactivate instance"
+        }
         pending={pending}
         onCancel={() => setDialog(null)}
         onConfirm={() => void confirmAction()}

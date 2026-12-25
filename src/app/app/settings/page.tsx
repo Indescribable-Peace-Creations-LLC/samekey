@@ -36,6 +36,7 @@ export default function SettingsPage() {
       </section>
       <section className="card" style={{ marginTop: "1rem" }}>
         <h2>License API base URL</h2>
+        <p className="muted">Point activate, validate, and deactivate requests at this URL.</p>
         <p className="mono">{base}</p>
         {base ? <CopyButton value={base} label="Copy base URL" /> : null}
         <h3>Activate</h3>

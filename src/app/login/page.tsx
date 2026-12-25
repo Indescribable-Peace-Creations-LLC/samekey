@@ -34,7 +34,7 @@ export default function LoginPage() {
     <>
       <PublicHeader />
       <main className="wrap hero">
-        <h1>Sign in to SameKey</h1>
+        <h1>Sign in</h1>
         <form className="card" onSubmit={onSubmit} method="post">
           <div className="field">
             <label htmlFor="email">Email</label>
@@ -73,7 +73,7 @@ export default function LoginPage() {
           </button>
         </form>
         <p>
-          Need an account? <Link href="/signup">Sign up</Link>
+          <Link href="/signup">Create account</Link>
         </p>
       </main>
       <SiteFooter />

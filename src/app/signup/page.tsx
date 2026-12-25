@@ -33,9 +33,8 @@ export default function SignupPage() {
     <>
       <PublicHeader />
       <main className="wrap hero">
-        <h1>Create your seller account</h1>
-        <form className="card" onSubmit={onSubmit} aria-labelledby="signup-title" method="post">
-          <h2 id="signup-title">Sign up</h2>
+        <h1>Create a seller account</h1>
+        <form className="card" onSubmit={onSubmit} method="post">
           <div className="field">
             <label htmlFor="email">Email</label>
             <input
@@ -65,7 +64,7 @@ export default function SignupPage() {
               aria-describedby="password-help"
             />
             <p id="password-help" className="hint">
-              At least 8 characters.
+              Use at least 8 characters.
             </p>
           </div>
           {error ? (
@@ -78,7 +77,7 @@ export default function SignupPage() {
           </button>
         </form>
         <p>
-          Already have an account? <Link href="/login">Sign in</Link>
+          <Link href="/login">Sign in</Link>
         </p>
       </main>
       <SiteFooter />

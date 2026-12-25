@@ -8,7 +8,7 @@ export default function NotFound() {
       <PublicHeader />
       <main className="wrap hero">
         <h1>Page not found</h1>
-        <p>That address is not part of SameKey.</p>
+        <p>That address is not part of this site.</p>
         <Link className="btn" href="/">
           Back to home
         </Link>

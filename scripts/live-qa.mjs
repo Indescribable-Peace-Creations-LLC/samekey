@@ -86,8 +86,16 @@ async function shot(page, name) {
 async function clickText(page, text, rootSelector = "body") {
   const buttons = await page.$$(`${rootSelector} button, ${rootSelector} a`);
   for (const button of buttons) {
-    const label = await button.evaluate((el) => (el.textContent || "").trim());
-    if (label.includes(text)) {
+    const match = await button.evaluate((el, needle) => {
+      const dialog = el.closest("dialog");
+      if (dialog && !dialog.open) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return false;
+      return (el.textContent || "").trim().includes(needle);
+    }, text);
+    if (match) {
       await button.evaluate((el) => el.click());
       return true;
     }
@@ -163,7 +171,7 @@ async function runViewport(browser, viewport) {
   await page.click("button[type=submit]");
   await page.waitForFunction(() => document.body.innerText.includes("Studio App"));
   note(`${viewport.name} create product`, true);
-  await clickText(page, "Edit");
+  await clickText(page, "Edit product");
   await page.$eval("#name", (el) => {
     el.value = "";
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -214,8 +222,8 @@ async function runViewport(browser, viewport) {
   await page.select("#product", await page.$eval("#product option:nth-child(2)", (el) => el.value).catch(() => ""));
   await clickText(page, "Apply filters");
   await new Promise((r) => setTimeout(r, 400));
-  await clickText(page, "Next");
-  await clickText(page, "Previous");
+  await clickText(page, "Next page");
+  await clickText(page, "Previous page");
   await page.$eval("#q", (el) => {
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
     setter?.call(el, "");
@@ -243,6 +251,7 @@ async function runViewport(browser, viewport) {
     return (match || rows[0])?.getAttribute("href") || "";
   });
   await page.goto(`${BASE}${href}`, { waitUntil: "networkidle0" });
+  await page.waitForFunction(() => document.body.innerText.includes("License key"), { timeout: 10000 });
   await checkOverflow(page, viewport.name, "/app/keys/:id");
   const detailText = await page.evaluate(() => document.body.innerText);
   note(`${viewport.name} key detail`, detailText.includes("License key"));
@@ -293,20 +302,38 @@ async function runViewport(browser, viewport) {
   const activated = await activate.json();
   note(`${viewport.name} public activate`, activate.status === 200 && activated.activated === true, JSON.stringify(activated).slice(0, 180));
 
-  await page.reload({ waitUntil: "networkidle0" });
-  const deactivated = await clickText(page, "Deactivate");
+  await page.goto(`${BASE}/app/keys`, { waitUntil: "networkidle0" });
+  await page.$eval("#q", (el) => {
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+    setter?.call(el, "80e15db5-c796-436b-850c-8f9c98a48abe");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  await clickText(page, "Apply filters");
+  await page.waitForFunction(() => document.body.innerText.includes("ada@example.com"), { timeout: 10000 });
+  const activatedHref = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll("a[href^='/app/keys/']")];
+    const match = rows.find((el) => (el.closest("tr, article")?.textContent || "").includes("ada@example.com"));
+    return (match || rows[0])?.getAttribute("href") || "";
+  });
+  await page.goto(`${BASE}${activatedHref}`, { waitUntil: "networkidle0" });
+  await page.waitForFunction(() => document.body.innerText.includes("QA-Device"), { timeout: 10000 });
+  const deactivated = await clickText(page, "Deactivate instance");
+  note(`${viewport.name} deactivate instance click`, deactivated);
   if (deactivated) {
-    await clickDialog(page, "Cancel");
+    await clickDialog(page, "Cancel action");
     await waitForDialogClosed(page);
-    await clickText(page, "Deactivate");
-    await clickDialog(page, "Confirm");
+    await clickText(page, "Deactivate instance");
+    await clickDialog(page, "Deactivate instance");
     await waitForDialogClosed(page);
+    await page.waitForFunction(() => !document.body.innerText.includes("QA-Device"), { timeout: 10000 });
+    note(`${viewport.name} deactivate instance`, true);
   }
   await clickText(page, "Reset activations");
-  await clickDialog(page, "Cancel");
+  await clickDialog(page, "Cancel action");
   await waitForDialogClosed(page);
   await clickText(page, "Delete key");
-  await clickDialog(page, "Cancel");
+  await clickDialog(page, "Cancel action");
   await waitForDialogClosed(page);
 
   await page.goto(`${BASE}/app/export`, { waitUntil: "networkidle0" });

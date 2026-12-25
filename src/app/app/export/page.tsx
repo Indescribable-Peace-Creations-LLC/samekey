@@ -4,7 +4,7 @@ export default function ExportPage() {
   return (
     <main className="hero">
       <h1>Export</h1>
-      <p>Export everything, anytime.</p>
+      <p>Export everything anytime. Download keys and activations as JSON or CSV.</p>
       <div className="actions">
         <a className="btn" href="/api/app/export?format=json">
           Download JSON

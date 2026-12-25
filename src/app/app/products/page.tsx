@@ -69,8 +69,8 @@ export default function ProductsPage() {
     <main className="hero">
       <h1>Products</h1>
       <p className="muted">
-        Product IDs fill the license API meta object so your software can keep checking store,
-        product, and variant IDs.
+        Store, product, and variant IDs appear in license API responses so your software can keep
+        checking them.
       </p>
       <form className="card" onSubmit={onSubmit}>
         <h2>{editing ? "Rename product" : "Create product"}</h2>
@@ -163,8 +163,8 @@ export default function ProductsPage() {
           <article className="card" key={product.id}>
             <h3>{product.name}</h3>
             <p className="muted">
-              Store {product.ls_store_id ?? "—"} · Product {product.ls_product_id ?? "—"} · Variant{" "}
-              {product.ls_variant_id ?? "—"}
+              Store {product.ls_store_id ?? "none"}, product {product.ls_product_id ?? "none"},
+              variant {product.ls_variant_id ?? "none"}
             </p>
             <button
               type="button"
@@ -181,7 +181,7 @@ export default function ProductsPage() {
                 });
               }}
             >
-              Edit
+              Edit product
             </button>
           </article>
         ))}

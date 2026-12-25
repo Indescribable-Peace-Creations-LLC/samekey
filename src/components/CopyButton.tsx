@@ -40,7 +40,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
         }, 1500);
       }}
     >
-      {copied ? "Copied" : failed ? "Copy failed" : label}
+      {copied ? "Copied text" : failed ? "Copy failed" : label}
     </button>
   );
 }

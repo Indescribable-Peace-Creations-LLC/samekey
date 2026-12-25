@@ -6,33 +6,61 @@ export default function HomePage() {
   return (
     <>
       <PublicHeader />
-      <main className="wrap hero">
-        <p className="muted">License-key hosting for software sellers</p>
-        <h1>Keep every existing license key working after March 31, 2027.</h1>
-        <p className="lede">
-          SameKey is a Lemon Squeezy-compatible license server. Import your keys and activations,
-          then change one base URL in your app. Customers keep the same key they already have.
-        </p>
-        <p className="price">$12/mo flat</p>
-        <p>Export everything anytime.</p>
-        <div className="actions">
-          <Link className="btn" href="/signup">
-            Sign up
-          </Link>
-          <Link className="btn secondary" href="/login">
-            Sign in
-          </Link>
-        </div>
-        <section className="card" style={{ marginTop: "2rem" }}>
-          <h2>Compatibility</h2>
-          <p>
-            SameKey implements the public activate, validate, and deactivate license endpoints used
-            by Lemon Squeezy. Point your software at your SameKey base URL. Lemon Squeezy is named
-            here only to describe that compatibility.
+      <main>
+        <section className="wrap hero landing-hero">
+          <h1>Keep existing license keys working after March 31, 2027.</h1>
+          <p className="lede">
+            Import your license keys and activations, then point your software at a new base URL.
           </p>
-          <p className="muted">
-            Lemon Squeezy-hosted keys become inaccessible after March 31, 2027. Ship your app update
-            early.
+          <div className="actions">
+            <Link className="btn" href="/signup">
+              Sign up
+            </Link>
+            <Link className="btn secondary" href="/login">
+              Sign in
+            </Link>
+          </div>
+        </section>
+
+        <section className="wrap split reverse">
+          <div>
+            <h2>Price and export</h2>
+            <p className="price">$12/mo flat</p>
+            <p>Export everything anytime. Download every key and activation as JSON or CSV.</p>
+          </div>
+          <div className="actions">
+            <Link className="btn" href="/signup">
+              Sign up
+            </Link>
+          </div>
+        </section>
+
+        <section className="wrap band">
+          <h2>What changes on March 31, 2027</h2>
+          <p>
+            Lemon Squeezy-hosted license keys become inaccessible after that date. Customers can keep
+            the same key if your app checks it on a server that still has the original key string.
+          </p>
+        </section>
+
+        <section className="wrap split">
+          <div>
+            <h2>Compatible license checks</h2>
+            <p>
+              SameKey accepts the same activate, validate, and deactivate requests used by Lemon
+              Squeezy.
+            </p>
+          </div>
+          <pre className="example">{`POST /s/your-account/v1/licenses/activate
+license_key=YOUR_KEY
+instance_name=Office Mac`}</pre>
+        </section>
+
+        <section className="wrap band">
+          <h2>Import the keys you already issued</h2>
+          <p>
+            Upload a Lemon Squeezy license-key export, an instances export, or the documented CSV
+            files. Preview the rows, then confirm.
           </p>
         </section>
       </main>

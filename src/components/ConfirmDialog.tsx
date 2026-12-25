@@ -34,7 +34,7 @@ export function ConfirmDialog({
       <p>{body}</p>
       <div className="actions">
         <button type="button" className="secondary" onClick={onCancel} disabled={pending}>
-          Cancel
+          Cancel action
         </button>
         <button type="button" className="danger" onClick={onConfirm} disabled={pending}>
           {pending ? "Working…" : confirmLabel}

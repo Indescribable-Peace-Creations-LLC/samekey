@@ -100,14 +100,14 @@ export default function ImportPage() {
     <main className="hero">
       <h1>Import</h1>
       <p>
-        Create an API key in your current license dashboard, then request each page of license keys
-        and instances and upload the saved responses here. SameKey never asks for that API key.
+        Download each page of license keys and instances, then upload the saved files here. SameKey
+        does not need the API key used to download them.
       </p>
       <pre>{`curl "https://api.lemonsqueezy.com/v1/license-keys?page[size]=100&page[number]=1" \\
   -H "Accept: application/vnd.api+json" \\
   -H "Authorization: Bearer YOUR_API_KEY"`}</pre>
       <p>
-        Sample data, labeled for testing:{" "}
+        Sample data for testing, not live customer records:{" "}
         <a href="/samples/sample-keys.json">keys JSON</a>,{" "}
         <a href="/samples/sample-instances.json">instances JSON</a>,{" "}
         <a href="/samples/sample-keys.csv">keys CSV</a>,{" "}
@@ -204,7 +204,7 @@ export default function ImportPage() {
           <ul>
             {preview.rows.map((row, idx) => (
               <li key={`${row.kind}-${row.index}-${idx}`}>
-                {row.kind} {row.label}: {row.disposition} — {row.reason}
+                {row.kind} {row.label}: {row.disposition}. {row.reason}
               </li>
             ))}
           </ul>

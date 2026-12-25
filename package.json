@@ -1,0 +1,35 @@
+{
+  "name": "samekey",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "test:contract": "vitest run tests/contract",
+    "test:all": "node scripts/run-all-tests.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "next": "15.5.9",
+    "pg": "^8.23.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.9",
+    "puppeteer-core": "^26.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  }
+}

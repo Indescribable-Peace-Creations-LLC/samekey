@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "page": {
+      "currentPage": 1,
+      "from": 1,
+      "lastPage": 1,
+      "perPage": 10,
+      "to": 6,
+      "total": 6
+    }
+  },
+  "jsonapi": { "version": "1.0" },
+  "data": [
+    {
+      "type": "license-keys",
+      "id": "1",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 1,
+        "order_id": 1,
+        "order_item_id": 1,
+        "product_id": 1,
+        "user_name": "John Doe",
+        "user_email": "john@example.com",
+        "key": "38b1460a-5104-4067-a91d-77b872934d51",
+        "key_short": "short-77b872934d51",
+        "activation_limit": 5,
+        "instances_count": 1,
+        "disabled": 0,
+        "status": "active",
+        "status_formatted": "Active",
+        "expires_at": null,
+        "created_at": "2021-01-24T14:15:07.000000Z",
+        "updated_at": "2021-01-24T14:15:07.000000Z"
+      }
+    },
+    {
+      "type": "license-keys",
+      "id": "2",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 2,
+        "order_id": 2,
+        "order_item_id": 2,
+        "product_id": 1,
+        "user_name": "Ada Lovelace",
+        "user_email": "ada@example.com",
+        "key": "80e15db5-c796-436b-850c-8f9c98a48abe",
+        "key_short": "short-8f9c98a48abe",
+        "activation_limit": 1,
+        "instances_count": 0,
+        "disabled": 0,
+        "status": "inactive",
+        "status_formatted": "Inactive",
+        "expires_at": null,
+        "created_at": "2024-05-24T14:15:07.000000Z",
+        "updated_at": "2024-05-24T14:15:07.000000Z"
+      }
+    },
+    {
+      "type": "license-keys",
+      "id": "3",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 3,
+        "order_id": 3,
+        "order_item_id": 3,
+        "product_id": 1,
+        "user_name": "Disabled Customer",
+        "user_email": "disabled@example.com",
+        "key": "11111111-2222-4333-8444-555555555555",
+        "key_short": "short-555555555555",
+        "activation_limit": null,
+        "instances_count": 0,
+        "disabled": true,
+        "status": "disabled",
+        "status_formatted": "Disabled",
+        "expires_at": null,
+        "created_at": "2023-03-25 11:10:18",
+        "updated_at": "2023-03-25 11:10:18"
+      }
+    },
+    {
+      "type": "license-keys",
+      "id": "4",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 4,
+        "order_id": 4,
+        "order_item_id": 4,
+        "product_id": 1,
+        "user_name": "Expired Customer",
+        "user_email": "expired@example.com",
+        "key": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        "key_short": "short-eeeeeeeeeeee",
+        "activation_limit": 0,
+        "instances_count": 0,
+        "disabled": 0,
+        "status": "expired",
+        "status_formatted": "Expired",
+        "expires_at": "2020-01-01T00:00:00.000000Z",
+        "created_at": "2019-01-01T00:00:00.000000Z",
+        "updated_at": "2020-01-01T00:00:00.000000Z"
+      }
+    },
+    {
+      "type": "license-keys",
+      "id": "5",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 5,
+        "order_id": 5,
+        "order_item_id": 5,
+        "product_id": 1,
+        "user_name": "Casey Case",
+        "user_email": "casey@example.com",
+        "key": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "key_short": "short-ef1234567890",
+        "activation_limit": "",
+        "instances_count": 0,
+        "disabled": "false",
+        "status": "inactive",
+        "status_formatted": "Inactive",
+        "expires_at": null,
+        "created_at": "2022-11-14T11:45:39.000000Z",
+        "updated_at": "2022-11-14T11:45:39.000000Z"
+      }
+    },
+    {
+      "type": "license-keys",
+      "id": "6",
+      "attributes": {
+        "store_id": 1,
+        "customer_id": 6,
+        "order_id": 6,
+        "order_item_id": 6,
+        "product_id": 1,
+        "user_name": "Pat, Quoted",
+        "user_email": "pat@example.com",
+        "key": "99999999-8888-4777-8666-555555555555",
+        "key_short": "short-555555555555",
+        "activation_limit": 2,
+        "instances_count": 1,
+        "disabled": 0,
+        "status": "active",
+        "status_formatted": "Active",
+        "expires_at": null,
+        "created_at": "2022-06-01T09:00:00.000000Z",
+        "updated_at": "2022-06-01T09:00:00.000000Z"
+      }
+    }
+  ]
+}

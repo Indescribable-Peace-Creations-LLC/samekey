@@ -8,6 +8,7 @@ export default function SettingsPage() {
   const [email, setEmail] = useState("");
   const [slug, setSlug] = useState("");
   const [origin, setOrigin] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setOrigin(window.location.origin);
@@ -15,6 +16,8 @@ export default function SettingsPage() {
       if (result.ok) {
         setEmail(result.data.seller.email);
         setSlug(result.data.seller.slug);
+      } else {
+        setError(result.error);
       }
     });
   }, []);
@@ -25,19 +28,26 @@ export default function SettingsPage() {
   const deactivate = `curl -X POST ${base}/v1/licenses/deactivate -H "Accept: application/json" -d "license_key=YOUR_KEY" -d "instance_id=INSTANCE_ID"`;
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Settings</h1>
+      {error ? (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      ) : null}
       <section className="card">
         <h2>Account</h2>
-        <p>{email}</p>
-        <a className="btn secondary" href="/logout">
-          Sign out
-        </a>
+        <p className="break-anywhere">{email}</p>
+        <div className="actions-danger">
+          <a className="btn danger" href="/logout">
+            Sign out
+          </a>
+        </div>
       </section>
       <section className="card" style={{ marginTop: "1rem" }}>
         <h2>License API base URL</h2>
         <p className="muted">Point activate, validate, and deactivate requests at this URL.</p>
-        <p className="mono">{base}</p>
+        <p className="mono break-anywhere">{base}</p>
         {base ? <CopyButton value={base} label="Copy base URL" /> : null}
         <h3>Activate</h3>
         <pre>{activate}</pre>

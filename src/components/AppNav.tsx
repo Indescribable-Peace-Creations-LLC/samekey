@@ -9,7 +9,13 @@ const LINKS = [
   { href: "/app/import", label: "Import" },
   { href: "/app/export", label: "Export" },
   { href: "/app/settings", label: "Settings" },
+  { href: "/app/products", label: "Products" },
 ];
+
+function isCurrent(pathname: string, href: string) {
+  if (href === "/app") return pathname === "/app";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function AppNav() {
   const pathname = usePathname();
@@ -23,13 +29,14 @@ export function AppNav() {
           <Link
             key={link.href}
             href={link.href}
-            aria-current={pathname === link.href ? "page" : undefined}
+            aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
           >
             {link.label}
           </Link>
         ))}
-        <Link href="/app/products">Products</Link>
-        <a href="/logout">Sign out</a>
+        <a className="sign-out" href="/logout">
+          Sign out
+        </a>
       </nav>
     </header>
   );

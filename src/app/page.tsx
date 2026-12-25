@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <>
       <PublicHeader />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="wrap hero landing-hero">
           <h1>Keep existing license keys working after March 31, 2027.</h1>
           <p className="lede">

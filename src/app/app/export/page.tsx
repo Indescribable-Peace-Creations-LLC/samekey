@@ -2,7 +2,7 @@
 
 export default function ExportPage() {
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Export</h1>
       <p>Export everything anytime. Download keys and activations as JSON or CSV.</p>
       <div className="actions">

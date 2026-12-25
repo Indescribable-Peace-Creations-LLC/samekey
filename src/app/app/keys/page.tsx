@@ -38,7 +38,7 @@ export default function KeysPage() {
   const load = useCallback(
     async (nextPage = 1) => {
       const params = new URLSearchParams({ page: String(nextPage) });
-      if (q) params.set("q", q);
+      if (q.trim()) params.set("q", q.trim());
       if (product) params.set("product", product);
       if (status) params.set("status", status);
       const importId = new URLSearchParams(window.location.search).get("import");
@@ -48,6 +48,7 @@ export default function KeysPage() {
       );
       if (!result.ok) setError(result.error);
       else {
+        setError("");
         setKeys(result.data.keys);
         setTotal(result.data.total);
         setPage(result.data.page);
@@ -65,6 +66,7 @@ export default function KeysPage() {
 
   async function onSearch(event: FormEvent) {
     event.preventDefault();
+    setQ(q.trim());
     await load(1);
   }
 
@@ -79,8 +81,8 @@ export default function KeysPage() {
         product_id: Number(create.product_id),
         activation_limit: create.activation_limit,
         expires_at: create.expires_at,
-        customer_name: create.customer_name,
-        customer_email: create.customer_email,
+        customer_name: create.customer_name.trim(),
+        customer_email: create.customer_email.trim(),
       }),
     });
     setPending(false);
@@ -101,10 +103,10 @@ export default function KeysPage() {
   const pages = Math.max(1, Math.ceil(total / 25));
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Keys</h1>
       {error ? (
-        <p className="error" role="alert">
+        <p id="keys-error" className="error" role="alert">
           {error}
         </p>
       ) : null}
@@ -116,11 +118,15 @@ export default function KeysPage() {
               <input
                 id="q"
                 name="q"
+                type="search"
                 value={q}
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                onChange={(e) => setQ(e.target.value)}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  if (error) setError("");
+                }}
               />
             </div>
             <div className="field">
@@ -158,7 +164,10 @@ export default function KeysPage() {
             name="product_id"
             required
             value={create.product_id}
-            onChange={(e) => setCreate({ ...create, product_id: e.target.value })}
+            onChange={(e) => {
+              setCreate({ ...create, product_id: e.target.value });
+              if (error) setError("");
+            }}
           >
             <option value="">Choose a product</option>
             {products.map((item) => (
@@ -176,9 +185,15 @@ export default function KeysPage() {
               name="activation_limit"
               inputMode="numeric"
               value={create.activation_limit}
-              onChange={(e) => setCreate({ ...create, activation_limit: e.target.value })}
+              aria-describedby={error ? "keys-error activation-limit-help" : "activation-limit-help"}
+              onChange={(e) => {
+                setCreate({ ...create, activation_limit: e.target.value });
+                if (error) setError("");
+              }}
             />
-            <p className="hint">Leave blank for unlimited.</p>
+            <p id="activation-limit-help" className="hint">
+              Leave blank for unlimited.
+            </p>
           </div>
           <div className="field">
             <label htmlFor="expires_at">Expiry date</label>
@@ -187,7 +202,10 @@ export default function KeysPage() {
               name="expires_at"
               type="date"
               value={create.expires_at}
-              onChange={(e) => setCreate({ ...create, expires_at: e.target.value })}
+              onChange={(e) => {
+                setCreate({ ...create, expires_at: e.target.value });
+                if (error) setError("");
+              }}
             />
           </div>
         </div>
@@ -197,7 +215,10 @@ export default function KeysPage() {
             id="customer_name"
             name="customer_name"
             value={create.customer_name}
-            onChange={(e) => setCreate({ ...create, customer_name: e.target.value })}
+            onChange={(e) => {
+              setCreate({ ...create, customer_name: e.target.value });
+              if (error) setError("");
+            }}
           />
         </div>
         <div className="field">
@@ -206,8 +227,15 @@ export default function KeysPage() {
             id="customer_email"
             name="customer_email"
             type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={create.customer_email}
-            onChange={(e) => setCreate({ ...create, customer_email: e.target.value })}
+            onChange={(e) => {
+              setCreate({ ...create, customer_email: e.target.value });
+              if (error) setError("");
+            }}
           />
         </div>
         <button type="submit" disabled={pending}>
@@ -241,10 +269,10 @@ export default function KeysPage() {
                     </td>
                     <td>{item.customerEmail ?? "None"}</td>
                     <td>{item.productName ?? "None"}</td>
-                    <td>
+                    <td className="num">
                       {item.activationUsage}/{item.activationLimit ?? "Unlimited"}
                     </td>
-                    <td>{item.expiresAt ?? "None"}</td>
+                    <td className="num">{item.expiresAt ?? "None"}</td>
                     <td>{item.status}</td>
                   </tr>
                 ))}
@@ -258,7 +286,7 @@ export default function KeysPage() {
                   <Link href={`/app/keys/${item.id}`}>{item.keyShort}</Link>
                 </p>
                 <p>{item.customerEmail ?? "None"}</p>
-                <p>
+                <p className="num">
                   {item.productName ?? "None"}, {item.status}, {item.activationUsage}/
                   {item.activationLimit ?? "unlimited"}
                 </p>
@@ -271,7 +299,7 @@ export default function KeysPage() {
         <button type="button" className="secondary" disabled={page <= 1} onClick={() => load(page - 1)}>
           Previous page
         </button>
-        <span>
+        <span className="num">
           Page {page} of {pages}
         </span>
         <button

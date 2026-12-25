@@ -45,12 +45,12 @@ export default function ProductsPage() {
     setPending(true);
     setError("");
     const payload = {
-      name: form.name,
-      ls_store_id: form.ls_store_id,
-      ls_product_id: form.ls_product_id,
-      ls_variant_id: form.ls_variant_id,
-      product_name: form.product_name,
-      variant_name: form.variant_name,
+      name: form.name.trim(),
+      ls_store_id: form.ls_store_id.trim(),
+      ls_product_id: form.ls_product_id.trim(),
+      ls_variant_id: form.ls_variant_id.trim(),
+      product_name: form.product_name.trim(),
+      variant_name: form.variant_name.trim(),
     };
     const result = editing
       ? await api(`/api/app/products/${editing}`, { method: "PATCH", body: JSON.stringify(payload) })
@@ -66,7 +66,7 @@ export default function ProductsPage() {
   }
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Products</h1>
       <p className="muted">
         Store, product, and variant IDs appear in license API responses so your software can keep
@@ -81,7 +81,12 @@ export default function ProductsPage() {
             name="name"
             required
             value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            aria-describedby={error ? "product-error" : undefined}
+            aria-invalid={error ? true : undefined}
+            onChange={(e) => {
+              setForm({ ...form, name: e.target.value });
+              if (error) setError("");
+            }}
           />
         </div>
         <div className="grid">
@@ -92,7 +97,10 @@ export default function ProductsPage() {
               name="ls_store_id"
               inputMode="numeric"
               value={form.ls_store_id}
-              onChange={(e) => setForm({ ...form, ls_store_id: e.target.value })}
+              onChange={(e) => {
+                setForm({ ...form, ls_store_id: e.target.value });
+                if (error) setError("");
+              }}
             />
           </div>
           <div className="field">
@@ -102,7 +110,10 @@ export default function ProductsPage() {
               name="ls_product_id"
               inputMode="numeric"
               value={form.ls_product_id}
-              onChange={(e) => setForm({ ...form, ls_product_id: e.target.value })}
+              onChange={(e) => {
+                setForm({ ...form, ls_product_id: e.target.value });
+                if (error) setError("");
+              }}
             />
           </div>
           <div className="field">
@@ -112,7 +123,10 @@ export default function ProductsPage() {
               name="ls_variant_id"
               inputMode="numeric"
               value={form.ls_variant_id}
-              onChange={(e) => setForm({ ...form, ls_variant_id: e.target.value })}
+              onChange={(e) => {
+                setForm({ ...form, ls_variant_id: e.target.value });
+                if (error) setError("");
+              }}
             />
           </div>
         </div>
@@ -122,7 +136,10 @@ export default function ProductsPage() {
             id="product_name"
             name="product_name"
             value={form.product_name}
-            onChange={(e) => setForm({ ...form, product_name: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, product_name: e.target.value });
+              if (error) setError("");
+            }}
           />
         </div>
         <div className="field">
@@ -131,11 +148,14 @@ export default function ProductsPage() {
             id="variant_name"
             name="variant_name"
             value={form.variant_name}
-            onChange={(e) => setForm({ ...form, variant_name: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, variant_name: e.target.value });
+              if (error) setError("");
+            }}
           />
         </div>
         {error ? (
-          <p className="error" role="alert">
+          <p id="product-error" className="error" role="alert">
             {error}
           </p>
         ) : null}
@@ -162,7 +182,7 @@ export default function ProductsPage() {
         {products.map((product) => (
           <article className="card" key={product.id}>
             <h3>{product.name}</h3>
-            <p className="muted">
+            <p className="muted num">
               Store {product.ls_store_id ?? "none"}, product {product.ls_product_id ?? "none"},
               variant {product.ls_variant_id ?? "none"}
             </p>

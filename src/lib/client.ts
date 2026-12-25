@@ -1,3 +1,5 @@
+import { uiError } from "./ui-error";
+
 export async function api<T>(
   path: string,
   init: RequestInit = {},
@@ -17,8 +19,8 @@ export async function api<T>(
   if (!response.ok) {
     const error =
       parsed && typeof parsed === "object" && parsed !== null && "error" in parsed
-        ? String((parsed as { error: unknown }).error)
-        : `Request failed (${response.status})`;
+        ? uiError(String((parsed as { error: unknown }).error))
+        : `The request failed with status ${response.status}. Try again.`;
     return { ok: false, error, status: response.status };
   }
   return { ok: true, data: parsed as T, status: response.status };

@@ -71,7 +71,7 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
 
   async function onSave(event: FormEvent) {
     event.preventDefault();
-    await patch({ activation_limit: limit, expires_at: expiry });
+    await patch({ activation_limit: limit.trim(), expires_at: expiry });
   }
 
   async function confirmAction() {
@@ -102,33 +102,40 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
 
   if (!detail) {
     return (
-      <main className="hero">
-        <p>{error || "Loading key…"}</p>
+      <main id="main-content" className="hero" tabIndex={-1}>
+        <h1>License key</h1>
+        {error ? (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        ) : (
+          <p>Loading key…</p>
+        )}
         <Link href="/app/keys">Back to keys</Link>
       </main>
     );
   }
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <p>
         <Link href="/app/keys">Back to keys</Link>
       </p>
       <h1>License key</h1>
       {error ? (
-        <p className="error" role="alert">
+        <p id="key-error" className="error" role="alert">
           {error}
         </p>
       ) : null}
       <section className="card">
-        <p className="mono">{detail.key}</p>
+        <p className="mono break-anywhere">{detail.key}</p>
         <CopyButton value={detail.key} label="Copy key" />
         <p>Status: {detail.status}</p>
         <p>
           Customer: {detail.customerName ?? "None"}, {detail.customerEmail ?? "None"}
         </p>
         <p>Product: {detail.productName ?? "None"}</p>
-        <p>
+        <p className="num">
           Usage: {detail.activationUsage}/{detail.activationLimit ?? "unlimited"}
         </p>
         <p>Created: {detail.createdAt ?? "None"}</p>
@@ -143,13 +150,28 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
             name="limit"
             inputMode="numeric"
             value={limit}
-            onChange={(e) => setLimit(e.target.value)}
+            aria-describedby={error ? "key-error limit-help" : "limit-help"}
+            onChange={(e) => {
+              setLimit(e.target.value);
+              if (error) setError("");
+            }}
           />
-          <p className="hint">Leave blank for unlimited.</p>
+          <p id="limit-help" className="hint">
+            Leave blank for unlimited.
+          </p>
         </div>
         <div className="field">
           <label htmlFor="expiry">Expiry date</label>
-          <input id="expiry" name="expiry" type="date" value={expiry} onChange={(e) => setExpiry(e.target.value)} />
+          <input
+            id="expiry"
+            name="expiry"
+            type="date"
+            value={expiry}
+            onChange={(e) => {
+              setExpiry(e.target.value);
+              if (error) setError("");
+            }}
+          />
         </div>
         <div className="actions">
           <button type="submit" disabled={pending}>
@@ -164,7 +186,12 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
       <section className="card" style={{ marginTop: "1rem" }}>
         <h2>Access</h2>
         <div className="actions">
-          <button type="button" disabled={pending} onClick={() => patch({ disabled: !detail.disabled })}>
+          <button
+            type="button"
+            className={detail.disabled ? undefined : "danger"}
+            disabled={pending}
+            onClick={() => patch({ disabled: !detail.disabled })}
+          >
             {detail.disabled ? "Enable key" : "Disable key"}
           </button>
           <button
@@ -188,14 +215,14 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
                 <th>Name</th>
                 <th>Identifier</th>
                 <th>Created</th>
-                <th></th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {detail.instances.map((instance) => (
                 <tr key={instance.identifier}>
                   <td>{instance.name}</td>
-                  <td className="mono">{instance.identifier}</td>
+                  <td className="mono break-anywhere">{instance.identifier}</td>
                   <td>{instance.createdAt ?? "None"}</td>
                   <td>
                     <button
@@ -211,8 +238,8 @@ export default function KeyDetailPage({ params }: { params: Promise<{ id: string
             </tbody>
           </table>
         </div>
-        <div className="actions" style={{ marginTop: "1rem" }}>
-          <button type="button" className="secondary" onClick={() => setDialog({ kind: "reset" })}>
+        <div className="actions actions-danger">
+          <button type="button" className="danger" onClick={() => setDialog({ kind: "reset" })}>
             Reset activations
           </button>
           <button type="button" className="danger" onClick={() => setDialog({ kind: "delete" })}>

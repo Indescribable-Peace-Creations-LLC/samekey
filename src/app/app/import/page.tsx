@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { api } from "@/lib/client";
+import { uiError } from "@/lib/ui-error";
 
 type Product = { id: number; name: string };
 type Preview = {
@@ -59,7 +60,7 @@ export default function ImportPage() {
     const data = (await response.json()) as { error?: string; preview?: Preview };
     setPending(false);
     if (!response.ok) {
-      setError(data.error ?? "Preview failed.");
+      setError(uiError(data.error ?? "Preview failed. Check the file format and try again."));
       return;
     }
     setPreview(data.preview ?? null);
@@ -81,7 +82,7 @@ export default function ImportPage() {
     };
     setPending(false);
     if (!response.ok) {
-      setError(data.error ?? "Import failed.");
+      setError(uiError(data.error ?? "Import failed. Preview the file again, then confirm."));
       return;
     }
     setImportId(data.importId ?? null);
@@ -97,7 +98,7 @@ export default function ImportPage() {
     (preview.counts.keys.willImport > 0 || preview.counts.instances.willImport > 0);
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Import</h1>
       <p>
         Download each page of license keys and instances, then upload the saved files here. SameKey
@@ -128,6 +129,7 @@ export default function ImportPage() {
               const text = await (await fetch(`/samples/${file}`)).text();
               setFile(null);
               setContent(text);
+              if (error) setError("");
             }}
           >
             {label}
@@ -142,7 +144,10 @@ export default function ImportPage() {
             name="file"
             type="file"
             accept=".json,.csv,application/json,text/csv,text/plain"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            onChange={(e) => {
+              setFile(e.target.files?.[0] ?? null);
+              if (error) setError("");
+            }}
           />
         </div>
         <div className="field">
@@ -151,7 +156,11 @@ export default function ImportPage() {
             id="content"
             name="content"
             value={content}
-            onChange={(e) => setContent(e.target.value)}
+            aria-describedby={error ? "import-error" : undefined}
+            onChange={(e) => {
+              setContent(e.target.value);
+              if (error) setError("");
+            }}
           />
         </div>
         <div className="field">
@@ -169,12 +178,16 @@ export default function ImportPage() {
           <label htmlFor="create_product_name">Or create a product</label>
           <input
             id="create_product_name"
+            name="create_product_name"
             value={createName}
-            onChange={(e) => setCreateName(e.target.value)}
+            onChange={(e) => {
+              setCreateName(e.target.value);
+              if (error) setError("");
+            }}
           />
         </div>
         {error ? (
-          <p className="error" role="alert">
+          <p id="import-error" className="error" role="alert">
             {error}
           </p>
         ) : null}
@@ -187,19 +200,26 @@ export default function ImportPage() {
         <section className="card" style={{ marginTop: "1rem" }}>
           <h2>Preview</h2>
           <p>Detected format: {preview.detectedFormat}</p>
-          {preview.parseError ? <p className="error">{preview.parseError}</p> : null}
+          {preview.parseError ? (
+            <p className="error" role="alert">
+              {preview.parseError} Fix the file and preview it again.
+            </p>
+          ) : null}
           {preview.emptyMessage ? <p>{preview.emptyMessage}</p> : null}
-          <p>
+          <p className="num">
             Keys: {preview.counts.keys.willImport} will import, {preview.counts.keys.duplicates}{" "}
             duplicates, {preview.counts.keys.skipped} skipped, {preview.counts.keys.errors} errors.
           </p>
-          <p>
+          <p className="num">
             Instances: {preview.counts.instances.willImport} will import,{" "}
             {preview.counts.instances.duplicates} duplicates, {preview.counts.instances.skipped}{" "}
             skipped, {preview.counts.instances.errors} errors.
           </p>
           {preview.needsProductChoice ? (
-            <p className="error">Choose or create a product before confirming.</p>
+            <p className="error" role="alert">
+              Choose or create a product before confirming. Select a product or enter a new product
+              name, then preview again.
+            </p>
           ) : null}
           <ul>
             {preview.rows.map((row, idx) => (
@@ -216,7 +236,7 @@ export default function ImportPage() {
       ) : null}
 
       {result ? (
-        <p className="success">
+        <p className="success" aria-live="polite">
           {result}{" "}
           {importId ? <Link href={`/app/keys?import=${importId}`}>View imported keys</Link> : null}
         </p>

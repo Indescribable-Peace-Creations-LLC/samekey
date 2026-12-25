@@ -6,9 +6,9 @@ export default function NotFound() {
   return (
     <>
       <PublicHeader />
-      <main className="wrap hero">
+      <main id="main-content" className="wrap hero" tabIndex={-1}>
         <h1>Page not found</h1>
-        <p>That address is not part of this site.</p>
+        <p>That address is not part of this site. Go back to the home page.</p>
         <Link className="btn" href="/">
           Back to home
         </Link>

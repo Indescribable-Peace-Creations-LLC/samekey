@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client";
+import { uiError } from "@/lib/ui-error";
 
 type Overview = {
   keys: number;
@@ -20,18 +21,22 @@ export default function OverviewPage() {
 
   useEffect(() => {
     api<Overview>("/api/app/overview").then((result) => {
-      if (!result.ok) setError(result.error);
+      if (!result.ok) setError(uiError(result.error));
       else setData(result.data);
     });
   }, []);
 
   return (
-    <main className="hero">
+    <main id="main-content" className="hero" tabIndex={-1}>
       <h1>Overview</h1>
       <p className="muted">
         Lemon Squeezy-hosted keys become inaccessible after March 31, 2027.
       </p>
-      {error ? <p className="error">{error}</p> : null}
+      {error ? (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      ) : null}
       {data ? (
         <>
           <table className="totals">
@@ -85,7 +90,7 @@ export default function OverviewPage() {
             </ol>
           </section>
         </>
-      ) : (
+      ) : error ? null : (
         <p>Loading overview…</p>
       )}
     </main>

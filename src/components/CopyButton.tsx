@@ -26,10 +26,12 @@ async function copyText(value: string): Promise<boolean> {
 export function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
+  const copiedLabel = label.replace(/^Copy\b/, "Copied");
   return (
     <button
       type="button"
       className="secondary"
+      aria-live="polite"
       onClick={async () => {
         const ok = await copyText(value);
         setCopied(ok);
@@ -40,7 +42,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
         }, 1500);
       }}
     >
-      {copied ? "Copied text" : failed ? "Copy failed" : label}
+      {copied ? copiedLabel : failed ? "Copy failed. Select the text and copy it." : label}
     </button>
   );
 }
